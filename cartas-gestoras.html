@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas dos Gestores — Money Cast News</title>
+<style>
+  :root{
+    --ink:#0D1117;
+    --ink-2:#141B26;
+    --ink-line:#26313F;
+    --paper:#F2E8D2;
+    --gold:#C9A227;
+    --gold-bright:#E0BC3E;
+    --green:#2FB673;
+    --text-light:#EDEAE3;
+    --text-light-muted:#93A0AC;
+    --font:'Calibri', 'Carlito', 'Segoe UI', Roboto, Arial, sans-serif;
+    --container: 1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:var(--font);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:center;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(47,182,115,.18);
+  }
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,17,23,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--ink-line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;
+    padding:16px 28px;
+    max-width:var(--container);margin:0 auto;
+  }
+  .nav-left{display:flex;align-items:center;gap:32px;}
+  .brand{
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:.01em;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .brand .dot{color:var(--gold);}
+  .nav-links{
+    display:flex;align-items:center;gap:22px;
+  }
+  .nav-links a{
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--text-light-muted);
+    padding:4px 0;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  .nav-links a:hover{color:var(--text-light);}
+  .nav-links a.active{
+    color:var(--gold-bright);
+    border-bottom-color:var(--gold);
+  }
+  .nav-cta{
+    font-size:13px;
+    font-weight:500;
+    padding:9px 18px;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  @media (max-width:640px){
+    .nav{flex-wrap:wrap;row-gap:12px;}
+    .nav-left{gap:18px;flex-wrap:wrap;row-gap:8px;}
+  }
+
+  /* HERO */
+  .hero{padding:64px 0 40px;text-align:center;}
+  .hero h1{
+    font-weight:600;
+    font-size:clamp(30px, 5vw, 48px);
+    line-height:1.12;
+    letter-spacing:-.01em;
+    max-width:780px;
+    margin:20px auto 0;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-bright);}
+  .hero p.sub{
+    font-size:16px;
+    color:var(--text-light-muted);
+    max-width:620px;
+    margin:20px auto 0;
+  }
+  .hero-stats{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin-top:30px;
+  }
+  .hstat{
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:6px;
+    padding:12px 20px;
+    min-width:130px;
+  }
+  .hstat .num{font-size:22px;font-weight:600;color:var(--gold-bright);}
+  .hstat .label{font-size:11.5px;color:var(--text-light-muted);letter-spacing:.03em;text-transform:uppercase;margin-top:2px;}
+
+  /* TOOLBAR */
+  main{max-width:var(--container);margin:0 auto;padding:0 28px 60px;}
+  .toolbar{
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:6px;
+    padding:14px 16px;
+    margin:30px 0 26px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .toolbar input{
+    flex:1;
+    min-width:220px;
+    padding:10px 14px;
+    border-radius:4px;
+    border:1px solid var(--ink-line);
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:var(--font);
+    font-size:14.5px;
+    outline:none;
+  }
+  .toolbar input::placeholder{color:var(--text-light-muted);}
+  .toolbar input:focus{border-color:var(--gold);}
+  .toolbar .count{font-size:13px;color:var(--text-light-muted);white-space:nowrap;}
+
+  /* CARDS */
+  .card-list{display:flex;flex-direction:column;gap:12px;}
+  .card{
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:6px;
+    padding:20px 22px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--gold);transform:translateY(-1px);}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .card .gestora{
+    font-size:13px;
+    font-weight:600;
+    color:var(--gold-bright);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:6px;
+  }
+  .card .titulo{
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--text-light);
+    line-height:1.35;
+  }
+  .card .right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+  }
+  .card .date-tag{
+    background:rgba(201,162,39,.12);
+    color:var(--gold-bright);
+    font-size:12px;
+    font-weight:600;
+    padding:5px 11px;
+    border-radius:999px;
+    white-space:nowrap;
+    border:1px solid rgba(201,162,39,.35);
+  }
+  .card .resumo{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--text-light-muted);
+    line-height:1.55;
+    max-width:760px;
+  }
+  .card .btn{
+    font-size:13.5px;
+    font-weight:500;
+    padding:9px 16px;
+    border-radius:3px;
+    background:var(--gold);
+    color:var(--ink);
+    white-space:nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:background .2s ease, transform .2s ease;
+    margin-top:14px;
+  }
+  .card .btn:hover{background:var(--gold-bright);transform:translateY(-1px);}
+
+  .empty-state{text-align:center;color:var(--text-light-muted);padding:50px 0;display:none;}
+
+  footer{border-top:1px solid var(--ink-line);padding:28px 0;margin-top:20px;}
+  .foot-inner{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  footer p{font-size:12.5px;color:#5C6675;}
+  .disclaimer{font-size:11.5px;color:#4A5260;max-width:720px;margin-top:10px;line-height:1.55;}
+
+  @media (max-width:560px){
+    .card-top{flex-direction:column;}
+    .card .right{width:100%;justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html">Money Cast<span class="dot">·</span>News</a>
+      <nav class="nav-links">
+        <a href="cartas-gestoras.html" class="active">Cartas dos Gestores</a>
+        <a href="relatorios-corretoras.html">Research das Corretoras</a>
+      </nav>
+    </div>
+    <a class="nav-cta" href="https://quemtembocainveste.com.br/cartas" target="_blank" rel="noopener">Fonte adicional</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">CARTAS DOS GESTORES · JUL/NOV 2026</div>
+    <h1>As cartas que <em>movem o mercado</em>, direto das gestoras.</h1>
+    <p class="sub">Levantamento das cartas de gestão (alocação/macro) mais recentes publicadas nos sites oficiais das gestoras de fundos brasileiras, entre 01/07/2026 e 11/11/2026.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num" id="statTotal">43</div><div class="label">cartas encontradas</div></div>
+      <div class="hstat"><div class="num">11/11</div><div class="label">data do levantamento</div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Buscar por gestora ou tema da carta...">
+    <div class="count"><span id="visibleCount">43</span> resultados</div>
+  </div>
+
+  <div class="card-list" id="cardList"></div>
+  <div class="empty-state" id="emptyState">Nenhuma carta encontrada para essa busca.</div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Money Cast News — Cartas dos Gestores</p>
+    <p class="disclaimer">Levantamento feito a partir dos sites institucionais de cada gestora e do agregador quemtembocainveste.com.br. Gestoras sem carta pública dentro do período ou sem publicação localizada foram omitidas desta lista. O conteúdo é informativo e não constitui recomendação de investimento.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = [{"gestora": "Dahlia Capital", "titulo": "O pico da direita", "data": "2026-11-11", "url": "https://www.dahliacapital.com.br/post/o-pico-da-direita", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "A carta interpreta a vitória apertada de Keiko Fujimori no Peru, somada aos resultados de Lula no Brasil e dos democratas nos EUA, como sinal de desgaste da onda de direita nas Américas; no Brasil, aponta dificuldade de ajuste fiscal com juros/inflação altos e crescimento baixo, reduzindo exposição local pós-eleição e concentrando-se em utilities, tecnologia americana e dólar contra o real."}, {"gestora": "Mongeral Aegon Investimentos", "titulo": "Carta Econômica Mensal - Outubro 2026", "data": "2026-11-10", "url": "https://d1khmaj22t9068.cloudfront.net/2026/11/10100334/Carta-Economica-MAI-Outubro-2026.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "O fechamento do Estreito de Ormuz e o petróleo perto de US$100 mantêm a pressão inflacionária global; no Brasil, a reeleição de Lula no 2º turno surpreendeu o mercado e provocou forte reprecificação dos ativos. A carta revisou o IPCA de 2027 para 5,5% e projeta a Selic estável em 13,75% até o fim de 2027."}, {"gestora": "JGP Asset Management", "titulo": "Relatório de Gestão - Fundos de Ações - Outubro 2026", "data": "2026-11-06", "url": "https://www.jgp.com.br/wp-content/uploads/2026/11/JGP_Relatorio-de-Gestao_Fundos-de-Acoes_Out26.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "O resultado do 2º turno das eleições reverteu a alta da bolsa vista na primeira quinzena de outubro, levando a gestora a reduzir as exposições direcionais por cautela com o custo de capital em 2027. Os fundos de ações caíram entre 16% e 19% no mês, abaixo do Ibovespa (-9,88%)."}, {"gestora": "Bahia Asset Management", "titulo": "Carta do Gestor - Outubro 2026", "data": "2026-11-05", "url": "https://www.bahiaasset.com.br/cartas_do_gestor/cartadogestor-44/", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "A reeleição do presidente Lula no 2º turno provocou significativa deterioração e reprecificação dos ativos brasileiros, em seguida à postura mais dura dos bancos centrais desenvolvidos observada nos meses anteriores."}, {"gestora": "Asset1 Investimentos", "titulo": "Carta da Gestão – Outubro de 2026", "data": "2026-11-04", "url": "https://www.asset1.com.br/carta-da-gestao-outubro-de-2026/", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Carta macro com análise dos cenários econômico internacional e doméstico, com foco em juros, inflação, decisões do Fed e do Copom/Selic e perspectivas para a economia brasileira nos próximos meses, no contexto pós-eleitoral."}, {"gestora": "Mantaro Capital", "titulo": "Relatório Mensal de Gestão – Outubro 2026", "data": "2026-10-31", "url": "https://mantarocapital.com.br/wp-content/uploads/2026/11/Mantaro_Mensal_outubro26.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Ibovespa chegou perto de 209 mil pontos antes da eleição mas caiu forte após a reeleição de Lula, puxado pelo prêmio de risco fiscal nos juros; a gestora reposicionou a carteira para juros altos por mais tempo, aumentando utilities (saneamento/energia) e reduzindo bancos e incorporadoras."}, {"gestora": "Adam Capital", "titulo": "Carta Mensal – Outubro 2026", "data": "2026-10-31", "url": "https://adamcapital.com.br/wp-content/uploads/2026/11/Out-2026.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Mantém foco em ações globais ligadas à cadeia de IA, vendo os EUA como grande beneficiário; no Brasil espera inflação mais alta em 2027-28, atividade mais fraca e ajuste macro inevitável, com posições compradas em IA e ouro e vendidas no real."}, {"gestora": "ACE Capital", "titulo": "Carta Outubro 2026", "data": "2026-10-31", "url": "https://acecapital.com.br/wp-content/uploads/Carta-Outubro-2026.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Vê oportunidades de curto prazo no Brasil após forte reprecificação pós-eleição, com preferência por juros nominais curtos e real comprado, mas cautela com a bolsa local; para 2027 espera juros elevados e desaceleração, com possível alívio nos juros globais."}, {"gestora": "Vista Capital", "titulo": "Carta do Gestor Vista Macro – Outubro 2026", "data": "2026-10-31", "url": "https://vistacapital.com.br/relatorios/", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Carta de outubro/2026 do Vista Macro Absoluto, período marcado pela reeleição de Lula e forte reprecificação dos juros domésticos, tema comum às demais cartas do mês."}, {"gestora": "NEO Investimentos", "titulo": "Carta do Gestor – Outubro 2026 (NEO MultiEstratégia)", "data": "2026-10-31", "url": "https://acionista.com.br/wp-content/uploads/2026/11/NEOMultiEstrategia-Relatorio-7_compressed.pdf", "obs": "Atualizado em verificação de 10/11/2026.", "resumo": "Carta mensal referente a outubro/2026 dos fundos NEO MultiEstratégia e Provectus I. Conteúdo detalhado não pôde ser confirmado nesta verificação; data e referência ao mês foram confirmadas pelo nome do arquivo e pasta de upload (novembro/2026)."}, {"gestora": "Armor Gestora de Investimentos", "titulo": "Carta Mensal - Outubro 2026", "data": "2026-10-31", "url": "https://armorcapital.com.br/api/public/pdf/cartas/carta-outubro-2026-1794257167525.pdf", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "A reeleição de Lula, após surpresa no 1º turno, gerou forte reversão nos ativos brasileiros; a gestora mantém posicionamento estritamente tático no Brasil até haver clareza sobre política fiscal e nomeações ministeriais, e reduziu otimismo com a bolsa americana por dúvidas no financiamento de projetos de IA."}, {"gestora": "Kapitalo Investimentos", "titulo": "Carta do Gestor Outubro 2026 - Kappa e Zeta", "data": "2026-10-31", "url": "https://www.kapitalo.com.br/wp-content/uploads/2020/02/Carta-Mensal_Kappa-e-Zeta_Outubro-2026_upload.pdf", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "Cenário global de inflação pressionada e bancos centrais cautelosos; no Brasil, desaceleração da atividade e riscos inflacionários para 2027 que devem pausar os cortes de juros. No mês, aumentou juros nominais no Reino Unido/Canadá, abriu posição vendida em petróleo e manteve posição comprada em ações brasileiras."}, {"gestora": "Santander Asset Management", "titulo": "Carta Mensal Outubro 2026", "data": "2026-10-31", "url": "https://www.santanderassetmanagement.com.br/content/view/21470/file/Carta%20Mensal%20Outubro.pdf", "obs": "Adicionada ao catálogo em 11/11/2026, link fornecido pela usuária.", "resumo": "Vê espaço para novos cortes da Selic (caiu a 13,75% em setembro, projeção ~13,25% no fim de 2026) enquanto o Fed elevou os juros dos EUA a 4%; ampliou exposição a risco em renda fixa, com visão construtiva para renda variável local/global e neutra para câmbio e crédito privado."}, {"gestora": "Kinea Investimentos", "titulo": "Carta do Gestor - As Lições de Hemingway", "data": "2026-10-30", "url": "https://www.kinea.com.br/blog/carta-do-gestor-as-licoes-de-hemingway/", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "Usando O Velho e o Mar como metáfora, a carta argumenta que um ajuste fiscal crível é indispensável no 4º mandato de Lula para evitar crise de confiança, e alerta para riscos na euforia com IA e no petróleo; a gestora está vendida em IA e euro, e aplicada em juros do Reino Unido e Nova Zelândia."}, {"gestora": "Opportunity Asset Management", "titulo": "Carta de Gestão - Opportunity Macro (Outubro 2026)", "data": "2026-10-30", "url": "https://opportunity.com.br/content/pdf/carta_gestor/CartaGestao_202610.pdf", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "Juros globais altos, resultados fracos de empresas de IA e decisão do Fed de manter juros apertaram condições financeiras; no Brasil, a reeleição surpresa de Lula derrubou ativos locais. A gestora reduziu NTN-Bs e zerou juros nominais intermediários e índice de ações local, mantendo posições seletivas domésticas e internacionais."}, {"gestora": "Quantitas Asset Management", "titulo": "Carta Mensal Out 2026 - Reviravolta eleitoral e mudança de cenário da Selic", "data": "2026-10-30", "url": "https://filemanager-cdn.mziq.com/published/5023f058-8d22-4b82-8371-19a164d09540/250e12c0-535e-4c9b-8ff0-68b7f41b3fd8", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "A carta destaca que o mês foi dominado pela eleição brasileira (virada favorável ao governo Lula após o 1º turno pró-oposição) e por fatores externos (Fed estável, tensão tecnológica, diplomacia no Oriente Médio), levando a Quantitas a revisar o cenário da Selic; no fundo long-only, reduziu exposição a teses de vitória da oposição, migrando para setores regulados."}, {"gestora": "Hashdex Investimentos", "titulo": "Setembro: Alta contra o vento", "data": "2026-10-06", "url": "https://www.hashdex.com.br/pt-BR/insights/setembro-alta-contra-o-vento", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "O Nasdaq CME Crypto Index subiu 6,61% em setembro mesmo com alta de juros do Fed, enquanto o ouro caiu 6,84%; desempenho atribuído à exaustão de vendedores, retorno de fluxos para ETFs de Bitcoin e avanços regulatórios da SEC e CFTC."}, {"gestora": "Safra Asset Management", "titulo": "Safra Report Outubro 2026 (Ano XXVI, Nº 351)", "data": "2026-10-02", "url": "https://oespecialista.safra.com.br/wp-content/uploads/2026/10/Safra-Report-Outubro-2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "O Comitê de Alocação do Safra manteve todas as posições das carteiras em outubro à espera de maior clareza eleitoral, citando as eleições, os juros americanos em máxima de cinco anos e o ritmo gradual de corte da Selic."}, {"gestora": "AZ Quest MZK Investimentos", "titulo": "AZ Quest - Cenário do Crédito Privado - Outubro 2026", "data": "2026-10-02", "url": "https://acionista.com.br/wp-content/uploads/2026/10/AZ-Quest-Cenario-do-Credito-Privado-Outubro_02.10.2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Atualização do cenário do mercado de crédito privado brasileiro referente a outubro/2026, publicada pela AZ Quest (gestora dos fundos macro e crédito, ex-MZK)."}, {"gestora": "AZ Quest Investimentos", "titulo": "Carta Mensal – Cenário do Crédito Privado (Outubro 2026)", "data": "2026-10-02", "url": "https://acionista.com.br/wp-content/uploads/2026/10/AZ-Quest-Cenario-do-Credito-Privado-Outubro_02.10.2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Carta analisa a fase de adversidade do crédito privado brasileiro em 2026, argumentando que as quedas de preço refletem mais aversão a risco do que piora de fundamentos, citando casos como Hapvida, Aegea, Tecpar, Highline e Assaí."}, {"gestora": "AZ QUEST INFRA LTDA.", "titulo": "Carta Mensal – Cenário do Crédito Privado (Outubro 2026)", "data": "2026-10-02", "url": "https://acionista.com.br/wp-content/uploads/2026/10/AZ-Quest-Cenario-do-Credito-Privado-Outubro_02.10.2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Carta do grupo AZ Quest sobre o cenário de crédito privado/infraestrutura no Brasil em 2026, destacando que as quedas de preço refletem mais aversão a risco do que deterioração de fundamentos."}, {"gestora": "Brasil Capital", "titulo": "Carta Trimestral 3T26", "data": "2026-10-01", "url": "https://brasilcapital.com/wp-content/uploads/2026/10/Carta-BC_3T26.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "O fundo BC FIA subiu 14,6% no 3T26 (6,9% no ano), acima dos 8,3% do Ibovespa, com destaque positivo para Grupo Mateus, SLC Agrícola e Petrobras, e negativo para Itaú, Track & Field e Compass."}, {"gestora": "Alaska Asset Management", "titulo": "Carta Mensal - Setembro/2026", "data": "2026-09-30", "url": "https://www.alaska-asset.com.br/pdf/cartas/Mensais/2026/setembro26.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Comenta a alta dos juros nos EUA, o Ibovespa subindo 5,03% a 186.340 pontos e o corte de 25bps na Selic pelo Copom, reportando rentabilidades positivas dos fundos da gestora no mês."}, {"gestora": "Occam Investimentos", "titulo": "Carta Mensal – Setembro 2026", "data": "2026-09-30", "url": "https://occambrasil.com.br/wp-content/uploads/2026/10/Carta_Mensal_Setembro__2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Choque inflacionário de energia ligado ao conflito EUA-Irã levou bancos centrais a sincronizar altas de juros, enquanto o BC brasileiro cortou a Selic em 25bps; o fundo Occam Retorno Absoluto rendeu 1,17% em setembro (108% do CDI)."}, {"gestora": "Ibiuna Investimentos", "titulo": "Ibiuna Hedge STH FIF CIC - Comentário Mensal (Setembro 2026)", "data": "2026-09-30", "url": "https://www.ibiunainvest.com.br/wp-content/uploads/fundos/RelatorioMensal_IbiunaHedgeSTHFIFCIC.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Cenário global pressionado por juros longos em alta e aperto monetário no G10, com a eleição brasileira passando a orientar os preços dos ativos; o fundo rendeu 2,11% no mês (vs. CDI de 1,08%), com destaque positivo no livro de juros."}, {"gestora": "Genoa Capital", "titulo": "Carta Mensal Genoa Capital - Setembro 2026", "data": "2026-09-30", "url": "https://genoacapital.com.br/docs/CartaMensalGenoaCapital_Set26.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Visão de economia americana resiliente com Fed podendo subir juros em dezembro, e desaceleração no Brasil com vitória da oposição trazendo valorização do real, queda da inflação e afrouxamento gradual da Selic."}, {"gestora": "LETO ASSET MANAGEMENT LTDA", "titulo": "Relatório Mensal - Set/26", "data": "2026-09-30", "url": "http://www.letocapital.com.br/wp-content/uploads/2026/10/Leto_Relatorio-de-Gestao_Set26.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "O relatório mostra o índice Idex-CDI abaixo do CDI pelo segundo mês seguido (1,05% vs 1,08%), pressionado por reprecificação negativa de Hapvida e Aegea no crédito de infraestrutura, segmento que a Leto ainda considera o mais atrativo do mercado de crédito."}, {"gestora": "ASA Investments", "titulo": "Carta de Gestão – ASA Hedge (Setembro 2026)", "data": "2026-09-30", "url": "https://www.asa.com.br/storage/documents/files/asa-hedge-i-cartadegestao-setembro26-6ad9126d42700.pdf", "obs": "Atualizado em verificação de 11/11/2026.", "resumo": "Carta mensal do fundo ASA Hedge referente a setembro/2026, com comentários sobre performance e posicionamento do fundo no mês."}, {"gestora": "STK Capital", "titulo": "Comentário Mensal STK Long Biased FIC FIA – Dois vetores, baixa correlação (Setembro 2026)", "data": "2026-09-30", "url": "https://stkcapital.com.br/wp-content/uploads/2026/10/Comentario-Mensal-STK-Long-Biased-FIC-FIA-Setembro-2026.pdf", "obs": "Atualizado em verificação de 11/11/2026.", "resumo": "O comentário de setembro/2026 argumenta que a eleição brasileira pode reduzir juros estruturais e elevar valuations de ações, somando-se ao ciclo global de IA como segunda fonte de valor descorrelacionada; o fundo rendeu 4,51% no mês contra 5,03% do Ibovespa."}, {"gestora": "Verde Asset Management", "titulo": "Relatório de Gestão Verde (Master Macro) - Setembro 2026", "data": "2026-09-30", "url": "https://www.verdeasset.com.br/public/files/rel_gestao/158094/Verde-REL-2026_09.pdf", "obs": "Atualizado em verificação de 11/11/2026, link fornecido pela usuária.", "resumo": "A Verde avalia o resultado do 1º turno eleitoral brasileiro como favorável aos ativos locais (queda de prêmio de risco, alta da bolsa, queda dos juros longos), mantendo posições em juro real nos EUA, ouro, prata e hedges estruturais diante da alta dos juros longos globais; no mês o fundo rendeu 0,26% vs. 1,08% do CDI."}, {"gestora": "Tivio Capital", "titulo": "Carta do Gestor - O Último Vermeer - Setembro de 2026", "data": "2026-09-25", "url": "https://www.tivio.com/blog/o-ultimo-vermeer/", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Usando a história de um Vermeer falsificado como metáfora, a Tivio argumenta que a qualidade de um FIDC depende da origem e verificação dos recebíveis, preocupação que cresce com a expansão acelerada do setor e o aperto dos spreads de crédito."}, {"gestora": "Persevera Asset Management", "titulo": "O Brasil não pretende reeleger Lula", "data": "2026-09-18", "url": "https://www.persevera.com.br/post/o-brasil-não-pretende-reeleger-lula", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Artigo de Lucca Silva argumenta que as pesquisas subestimam Flávio Bolsonaro, que venceria Lula num 2º turno, atribuindo a fraqueza de Lula à alta rejeição, erosão de apoio no Nordeste e à crescente preocupação dos eleitores com segurança pública."}, {"gestora": "Vinci Asset Management", "titulo": "Caminante, no hay camino (TAACo Global)", "data": "2026-09-09", "url": "https://latam.vincicompass.com/pt/publicaciones/caminante-no-hay-camino/", "obs": "Encontrada na secao \"Publicacoes\" do site latam.vincicompass.com (Vinci Compass, grupo Vinci Partners), publicada em 06/08/2026. O site tambem tem uma secao \"Perspectivas\" com notas diarias/semanais mais curtas, nao consideradas cartas mensais.", "resumo": "A carta analisa o cenário econômico misto de setembro nos EUA (desaceleração com surpresa positiva de empregos em agosto) e mantém postura construtiva para renda variável global, sobretudo nos EUA, com cautela em juros longos."}, {"gestora": "Legacy Capital", "titulo": "Carta Mensal - Agosto", "data": "2026-09-02", "url": "https://www.legacycapital.com.br/carta-mensal/agosto-8/", "obs": "Carta referente ao desempenho de julho/2026, publicada em 05/08/2026 (via API wp-json do site).", "resumo": "Agosto foi marcado pela volatilidade dos mercados globais e pela permanência dos juros reais de longo prazo em patamares elevados, em meio ao conflito no Oriente Médio."}, {"gestora": "Equitas Investimentos", "titulo": "Carta da Gestão - Setembro/2026: \"O que aprendemos errado com Warren Buffett\"", "data": "2026-09-01", "url": "https://dryscapital.com.br/insights/o-que-aprendemos-errado-com-warren-buffett", "obs": "Equitas Investimentos foi rebatizada como \"Drýs Capital\" (equitas.com.br redireciona para dryscapital.com.br); carta encontrada na seção \"insights\" do novo site", "resumo": "A carta argumenta que investidores brasileiros importaram as conclusões de Warren Buffett sem entender o regime macroeconômico estável dos EUA que as tornou válidas."}, {"gestora": "Hix Capital", "titulo": "Carta aos Investidores - 1º Semestre 2026", "data": "2026-08", "url": "https://hixcapital.com.br/wp-content/uploads/2026/08/HIX-Capital_Carta-aos-Investidores_1o-Semestre-2026.pdf", "obs": "Site hixcapital.com.br, seção \"Conteúdos\"; gestora publica cartas semestrais (não mensais); esta é a mais recente, publicada em agosto/2026 referente ao 1S26", "resumo": "Carta semestral aos investidores com balanço do primeiro semestre de 2026."}, {"gestora": "Principal Asset Management LTDA", "titulo": "Carta Mensal - Agosto 2026", "data": "2026-08", "url": "https://principalam.com.br/wp-content/uploads/carta-mensal-agosto-2026.pdf", "obs": "Data base 31/07/2026; versão de agosto/2026 (mesma URL com \"agosto\") ainda não publicada/retornou 404 no momento da consulta", "resumo": "Relatório mensal com análise macroeconômica, cenários para o Brasil e o mundo e desempenho dos fundos geridos pela Principal."}, {"gestora": "ARX Investimentos", "titulo": "Relatório de Gestão - Agosto/2026", "data": "2026-08", "url": "https://www.arxinvestimentos.com.br/content/dam/arxinvestment/documents/general/en/2026/RG_ARXInvestimentos_agosto26.pdf", "obs": "Documento elaborado em 07/08/2026 referente a julho/2026; padrão de URL descoberto diretamente (pasta content/dam/.../documents/general); não há relatório de agosto/2026 ainda", "resumo": "Relatório analisa a performance dos fundos da ARX em agosto de 2026, destacando o cenário macroeconômico internacional e brasileiro e os resultados das estratégias de renda variável, multimercados e crédito privado."}, {"gestora": "Tera Capital", "titulo": "Carta Mensal – Atualização de Mercado (Agosto 2026)", "data": "2026-08-31", "url": "https://assets.teracapital.com.br/monthly-letters/ptbr/08-2026.pdf", "obs": "Atualizado em verificação de 14/10/2026.", "resumo": "Carta descreve agosto como mês de crescimento global resiliente e juros longos elevados com alta de ativos de risco, enquanto no Brasil a demanda doméstica mais fraca permitiu corte de 0,25 p.p. na Selic, mas incertezas fiscais e eleitorais limitaram os ganhos locais."}, {"gestora": "Journey Capital", "titulo": "Carta Mensal - Julho/2026", "data": "2026-07", "url": "https://journeycapital.com.br/wp-content/uploads/2026/08/Carta_Mensal_Asset_JUL-26.pdf", "obs": "Site journeycapital.com.br/relatorios/; não há carta de agosto/2026 ainda", "resumo": "Carta mensal com comentários sobre alocação referente a julho/2026."}, {"gestora": "Organon Capital", "titulo": "Carta 11 - 1º Semestre 2026", "data": "2026-07-21", "url": "https://organoncapital.com.br/wp-content/uploads/2026/07/Carta_11_1S26.pdf", "obs": "Carta semestral publicada em 21/07/2026, dentro do periodo. Fonte: agregador quemtembocainveste.com.br/gestora/organon-capital", "resumo": "Carta semestral com balanço do primeiro semestre de 2026 e teses da carteira."}, {"gestora": "Oceana Investimentos", "titulo": "Carta de Gestão - 1º Semestre 2026", "data": "2026-07-13", "url": "https://www.oceanainvestimentos.com.br/mmweb/wp-content/uploads/2026/07/Carta-de-Gestao-Oceana-Investimentos-2026S1.pdf", "obs": "Secao Empresa > Carta de Gestao do site oceanainvestimentos.com.br. Gestora publica cartas semestrais (nao mensais); a do 1S26 foi publicada/modificada em 13/07/2026, dentro do periodo pedido. A carta anterior era anual, referente a 2025, publicada em fevereiro/2026.", "resumo": "Carta de gestão semestral com balanço do primeiro semestre de 2026."}, {"gestora": "Novus Capital", "titulo": "Carta de Junho 2026", "data": "2026-07-08", "url": "https://novuscapital.com.br/storage/carta-mensal/CM-Junho-2026.pdf", "obs": "Conteudo refere-se a junho/2026, publicada em 08/07/2026, dentro do periodo. Fonte: agregador quemtembocainveste.com.br/gestora/novus-capital", "resumo": "Postura tática em renda fixa nos EUA diante de sinais hawkish do Fed, com cautela no mercado acionário brasileiro."}];
+
+function formatDate(d) {
+  if (!d) return '-';
+  const parts = d.split('-');
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  if (parts.length === 3) {
+    return `${parts[2]}/${meses[parseInt(parts[1],10)-1]}/${parts[0]}`;
+  } else if (parts.length === 2) {
+    return `${meses[parseInt(parts[1],10)-1]}/${parts[0]}`;
+  }
+  return d;
+}
+
+function render(items) {
+  const list = document.getElementById('cardList');
+  const empty = document.getElementById('emptyState');
+  list.innerHTML = '';
+  document.getElementById('visibleCount').textContent = items.length;
+  if (items.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  for (const item of items) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div>
+          <div class="gestora">${item.gestora}</div>
+          <div class="titulo">${item.titulo}</div>
+        </div>
+        <span class="date-tag">${formatDate(item.data)}</span>
+      </div>
+      <div class="resumo">${item.resumo}</div>
+      <a class="btn" href="${item.url}" target="_blank" rel="noopener">Abrir carta →</a>
+    `;
+    list.appendChild(card);
+  }
+}
+
+function applyFilter() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { render(DATA); return; }
+  const filtered = DATA.filter(item =>
+    item.gestora.toLowerCase().includes(q) ||
+    item.titulo.toLowerCase().includes(q) ||
+    item.resumo.toLowerCase().includes(q)
+  );
+  render(filtered);
+}
+
+document.getElementById('searchInput').addEventListener('input', applyFilter);
+render(DATA);
+</script>
+
+</body>
+</html>
